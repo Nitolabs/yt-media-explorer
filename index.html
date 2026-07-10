@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Music Explorer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" />
+</head>
+<body>
+  <div class="app">
+
+    <div class="header">
+      <div class="logo"><i class="ti ti-brand-youtube"></i></div>
+      <div>
+        <div class="title">YouTube Music Explorer</div>
+        <div class="subtitle">Busca música usando la API v3 de YouTube</div>
+      </div>
+    </div>
+
+    <div class="api-row">
+      <span class="api-label">API Key</span>
+      <input type="password" id="apiKey" placeholder="Pega tu YouTube Data API v3 key aquí..." />
+      <a href="https://console.cloud.google.com/apis/credentials" class="api-link" target="_blank">
+        <i class="ti ti-external-link"></i> Obtener key
+      </a>
+    </div>
+
+    <div class="search-row">
+      <input type="text" id="searchInput" placeholder="Buscar artista, canción, álbum..." />
+      <select id="orderSelect">
+        <option value="relevance">Relevancia</option>
+        <option value="viewCount">Más vistas</option>
+        <option value="date">Más recientes</option>
+        <option value="rating">Mejor rating</option>
+      </select>
+      <button id="searchBtn" onclick="doSearch()">
+        <i class="ti ti-search"></i> Buscar
+      </button>
+    </div>
+
+    <div class="filter-row" id="filterRow" style="display:none">
+      <button class="filter-btn active" onclick="setFilter('all',this)">Todos</button>
+      <button class="filter-btn" onclick="setFilter('official',this)">Oficiales</button>
+      <button class="filter-btn" onclick="setFilter('live',this)">En vivo</button>
+      <button class="filter-btn" onclick="setFilter('cover',this)">Covers</button>
+      <button class="filter-btn" onclick="setFilter('lyrics',this)">Lyrics</button>
+    </div>
+
+    <div class="error-msg" id="errorMsg"></div>
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <div>Buscando...</div>
+    </div>
+
+    <div class="player-card" id="playerCard">
+      <div class="player-iframe" id="playerIframe"></div>
+      <div class="player-meta">
+        <div class="player-title" id="playerTitle"></div>
+        <div class="player-channel">
+          <i class="ti ti-user-circle"></i>
+          <span id="playerChannel"></span>
+          <span class="player-actions">
+            <span id="playerViews"></span>
+            <a id="playerLink" href="#" target="_blank" class="yt-link">
+              <i class="ti ti-external-link"></i> Ver en YouTube
+            </a>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div id="resultsSection" style="display:none">
+      <div class="results-header">
+        <span class="results-label" id="resultsLabel"></span>
+        <span class="results-count" id="resultsCount"></span>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+
+    <div class="empty" id="emptyState">
+      <i class="ti ti-music"></i>
+      <p>Ingresa tu API key y busca música</p>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
