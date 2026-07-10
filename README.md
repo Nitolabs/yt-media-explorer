@@ -74,6 +74,15 @@ cd youtube-music-explorer
 
 ---
 
+## Despliegue
+
+La aplicación se encuentra disponible mediante **GitHub Pages**.
+
+> 🌐 Disponible en:
+> https://nitolabs.github.io/yt-media-explorer/
+
+---
+
 ## Configuración
 
 Para utilizar la aplicación es necesario disponer de una **API Key** de Google.
